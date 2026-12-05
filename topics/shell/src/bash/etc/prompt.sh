@@ -83,8 +83,9 @@ __ps1_git_info_f() {
 
 __prompt_command() {
     local rc=$?
-    # OSC 133 D: previous command finished, with its exit code
-    printf '\e]133;D;%s\a' "$rc"
+    # OSC 133 D: previous command finished, with its exit code. Set only when a command ran.
+    [[ -v __ps0_ran ]] && printf '\e]133;D;%s\a' "$rc"
+    unset __ps0_ran
     # \001/\002 are what \[ \] expand to
     local s=$'\001' e=$'\002'
 
@@ -150,7 +151,7 @@ PS1+='${__ps1_path} ${__ps1_git_final}'
 PS1+='${__ps1_nix_shell}${__ps1_venv}'
 PS1+='${__ps1_kube}${__ps1_aws}'
 PS1+='\n\[${my_blu2}\]\$\[${my_rst}\] \[\e]133;B\a\]'
-PS0='\e]133;C\a'
+PS0='${__ps0_ran=}\e]133;C\a'
 
 # Prepend so $? is still the user's and keep hooks added by others (vte, direnv, ...)
 # if [[ "$PROMPT_COMMAND" != *__prompt_command* ]]; then

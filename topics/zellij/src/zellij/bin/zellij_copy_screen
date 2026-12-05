@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Copies the text of the pane focused when the `Run` keybinding was pressed.
+# Usage: zellij_copy_screen [full]   ("full" includes the scrollback; otherwise only the viewport)
+
+# Panes launched from the desktop app get a minimal PATH
+. "$HOME/githome/dotfiles/topics/shell/etc/common/env.sh"
+
+pane="${ZELLIJ_ORIGIN_PANE_ID:?not started from a zellij keybinding}"
+args=(-p "$pane")
+[[ "$1" == "full" ]] && args+=(-f)
+
+# Strip trailing spaces and trailing blank lines
+text="$(zellij action dump-screen "${args[@]}" | sed 's/[[:space:]]*$//' | awk 'NF { for (; n; n--) print ""; print; next } { n++ }')"
+
+printf '%s' "$text" | pbcopy
+zellij prompt notify "Copied $(wc -l <<<"$text") lines" --no-pane-name --timeout 2s

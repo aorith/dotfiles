@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Shows the given key hints in a notice, the mode's keybindings close it with DismissInfoPopups.
+# Usage: zellij_notify_keys "<hints>"
+
+# Enable if any action needs complete PATH.
+#. "$HOME/githome/dotfiles/topics/shell/etc/common/env.sh"
+
+# Timeout in case a key is pressed before the notice appears.
+exec zellij prompt notify --title Actions --at center --no-pane-name --no-tab-name --timeout 10s "$@"
