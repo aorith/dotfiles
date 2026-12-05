@@ -10,7 +10,7 @@
 export AWSP_CURRENT_STATE="${HOME}/.local/state/.current-awsp.sh"
 
 awsp() {
-    Source() {
+    _awsp_source() {
         # Source the state file now
         # shellcheck disable=SC1090
         . "$AWSP_CURRENT_STATE"
@@ -32,7 +32,7 @@ awsp() {
         return 1
     }
 
-    cfg="$(
+    _awsp_cfg="$(
         awk '$1 ~ /^\[profile/ {print $2}' ~/.aws/config | tr -d ']' |
             fzf --prompt='Profile> ' \
                 --reverse --border --margin 10%
@@ -40,15 +40,15 @@ awsp() {
 
     mkdir -p "$(dirname -- "$AWSP_CURRENT_STATE")"
 
-    if [ -z "$cfg" ]; then
+    if [ -z "$_awsp_cfg" ]; then
         # If nothing was selected, reset $AWS_PROFILE
         # shellcheck disable=SC2016
         echo 'variable "$AWS_PROFILE" has been unset'
         echo "unset AWS_PROFILE" >"$AWSP_CURRENT_STATE"
-        Source
+        _awsp_source
     else
-        echo "export AWS_PROFILE='$cfg'" >"$AWSP_CURRENT_STATE"
-        Source "show-info"
+        echo "export AWS_PROFILE='$_awsp_cfg'" >"$AWSP_CURRENT_STATE"
+        _awsp_source "show-info"
     fi
 }
 

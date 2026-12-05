@@ -88,6 +88,7 @@ brew "watch"
 brew "websocat"
 brew "wget"
 brew "yq"
+brew "zellij"
 brew "zig"
 brew "zls" # zig language server
 
@@ -161,9 +162,10 @@ brew "djlint"
 brew "golangci-lint"
 brew "proselint"
 brew "shellcheck"
-brew "tflint"
 brew "typos-cli"
 brew "yamllint"
+
+cask "terraform-linters/tap/tflint", trusted: true
 
 # LSP
 brew "basedpyright"

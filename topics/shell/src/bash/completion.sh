@@ -1,5 +1,14 @@
 #!/usr/bin/env bash
 
+# bash-completion; not in env.sh as it only applies to interactive shells
+if ! shopt -oq posix; then
+    if [[ -f /etc/bash_completion ]]; then
+        . /etc/bash_completion
+    elif [[ -f "${HOMEBREW_PREFIX:-}/etc/profile.d/bash_completion.sh" ]]; then
+        . "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
+    fi
+fi
+
 # K8s
 # __start_kubectl is lazy-loaded by bash-completion on first "kubectl <TAB>"
 _k_completions() {

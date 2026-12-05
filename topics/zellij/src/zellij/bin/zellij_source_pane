@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Prints "<pane_id>\t<command>\t<cwd>" of the pane focused when the `Run` keybinding was pressed.
+
+id="${ZELLIJ_ORIGIN_PANE_ID:?not started from a zellij keybinding}"
+id="${id#terminal_}"
+[[ "$id" =~ ^[0-9]+$ ]] || exit 1
+
+zellij action list-panes -a -j | jq -r --argjson id "$id" '
+    map(select(.id == $id and (.is_plugin | not)))[0]
+    // empty
+    | ["terminal_\(.id)", (.pane_command | split(" ")[0] | split("/")[-1]), .pane_cwd]
+    | @tsv'

@@ -1,0 +1,182 @@
+// "Tmux" is Zellij's built-in prefix mode; the name cannot be changed.
+// Config changes are applied live; no reload binding needed.
+
+scroll_buffer_size 200000
+mouse_mode true
+copy_on_select true
+word_separators ",│`|:\"'()[]{}<>"
+default_layout "compact"
+scrollback_editor "nvim --clean -u ~/.config/nvim/minimal.lua"
+session_serialization false
+session_name "main"
+attach_to_session true
+// // "titles" hides the search term on single-pane tabs: https://github.com/zellij-org/zellij/issues/5763
+// pane_frame_style "full"
+
+theme_dark "onedark"
+theme_light "default-light"
+
+terminal {
+    font "Hack Nerd Font"
+    // font "IosevkaTerm Nerd Font"
+    font_size 16
+    line_height 1.1
+    padding 5
+    titlebar_theme "dark"
+    window_decorations false
+    startup_mode "maximized"
+}
+
+show_startup_tips false
+
+keybinds clear-defaults=true {
+    // Super keys
+    normal {
+        bind "Alt a" { SwitchToMode "Tmux"; }
+
+        // Tabs
+        bind "Super 1" { GoToTab 1; }
+        bind "Super 2" { GoToTab 2; }
+        bind "Super 3" { GoToTab 3; }
+        bind "Super 4" { GoToTab 4; }
+        bind "Super 5" { GoToTab 5; }
+        bind "Super 6" { GoToTab 6; }
+        bind "Super 7" { GoToTab 7; }
+        bind "Super 8" { GoToTab 8; }
+        bind "Super 9" { GoToTab 9; }
+        bind "Super <" { GoToPreviousTab; }
+        bind "Super Shift <" { GoToNextTab; }
+        bind "Super Alt <" { MoveTab "Left"; }
+        bind "Super Alt Shift <" { MoveTab "Right"; }
+        bind "Super t" { NewTab; }
+        bind "Super Shift w" { CloseTab; }
+        bind "Super r" { SwitchToMode "RenameTab"; TabNameInput 0; }
+
+        // Panes
+        bind "Super w" { CloseFocus; }
+        bind "Super d" { NewPane "Right"; }
+        bind "Super Shift d" { NewPane "Down"; }
+        bind "Super h" { MoveFocus "Left"; }
+        bind "Super j" { MoveFocus "Down"; }
+        bind "Super k" { MoveFocus "Up"; }
+        bind "Super l" { MoveFocus "Right"; }
+        bind "Super Shift h" { MovePane "Left"; }
+        bind "Super Shift j" { MovePane "Down"; }
+        bind "Super Shift k" { MovePane "Up"; }
+        bind "Super Shift l" { MovePane "Right"; }
+        bind "Super Left" { Resize "Increase Left"; }
+        bind "Super Down" { Resize "Increase Down"; }
+        bind "Super Up" { Resize "Increase Up"; }
+        bind "Super Right" { Resize "Increase Right"; }
+        bind "Super Shift Enter" { NextSwapLayout; }
+        bind "Super z" { ToggleFocusFullscreen; }
+        bind "Super s" { ToggleActiveSyncTab; }
+        bind "Super Shift f" { ToggleFloatingPanes; }
+
+        // Scrollback
+        bind "Super g" { SwitchToMode "Scroll"; }
+        bind "Super f" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "Super e" { EditScrollback; }
+        bind "Super u" {
+            Run "bash" "-c" "~/.config/zellij/bin/zellij_fzf_search_files" {
+                floating true
+                close_on_exit true
+                name "Files"
+                width "80%"
+                height "80%"
+                x "10%"
+                y "10%"
+            }
+        }
+        bind "Super i" {
+            Run "bash" "-c" "~/.config/zellij/bin/zellij_tcdn_server_for" {
+                floating true
+                close_on_exit true
+                name "TCDN servers"
+                width "80%"
+                height "80%"
+                x "10%"
+                y "10%"
+            }
+        }
+        bind "Super p" {
+            Run "bash" "-c" "~/.config/zellij/bin/zellij_notes" {
+                floating true
+                close_on_exit true
+                name "Notes"
+                pinned true
+                width "90%"
+                height "90%"
+                x "5%"
+                y "6%"
+            }
+        }
+
+        // Sessions
+        bind "Super Shift r" { SwitchToMode "RenameSession"; SessionNameInput 0; }
+        bind "Super m" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+        bind "Super ," { ToggleSession; }
+        bind "Super o" { GoToNextAttention; }
+    }
+
+    // Prefix (Alt a): actions without a Super key; Alt a twice sends Alt a to the pane
+    tmux {
+        bind "Alt a" { Write 27 97; SwitchToMode "Normal"; }
+        bind "Esc" "Ctrl c" { SwitchToMode "Normal"; }
+
+        bind "d" { Detach; }
+        bind "Alt l" { Clear; Write 12; SwitchToMode "Normal"; }
+        bind "T" { SwitchToMode "RenamePane"; PaneNameInput 0; }
+        bind "t" { ToggleTheme; SwitchToMode "Normal"; }
+    }
+
+    // Vi-style scrolling; selection and copy are mouse-driven (copy_on_select)
+    scroll {
+        bind "Esc" "q" "Ctrl c" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "J" "Ctrl d" { HalfPageScrollDown; }
+        bind "K" "Ctrl u" { HalfPageScrollUp; }
+        bind "Ctrl f" "PageDown" { PageScrollDown; }
+        bind "Ctrl b" "PageUp" { PageScrollUp; }
+        bind "g" { ScrollToTop; }
+        bind "G" { ScrollToBottom; }
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
+        bind "/" "?" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "e" { EditScrollback; SwitchToMode "Normal"; }
+    }
+    search {
+        bind "Esc" "q" "Ctrl c" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "J" "Ctrl d" { HalfPageScrollDown; }
+        bind "K" "Ctrl u" { HalfPageScrollUp; }
+        bind "n" { Search "up"; }
+        bind "N" { Search "down"; }
+        bind "c" { SearchToggleOption "CaseSensitivity"; }
+        bind "w" { SearchToggleOption "Wrap"; }
+        bind "/" "?" { SwitchToMode "EnterSearch"; SearchInput 0; }
+    }
+    entersearch {
+        bind "Esc" "Ctrl c" { SwitchToMode "Scroll"; }
+        bind "Enter" { SwitchToMode "Search"; }
+    }
+    renametab {
+        bind "Enter" { SwitchToMode "Normal"; }
+        bind "Esc" "Ctrl c" { UndoRenameTab; SwitchToMode "Normal"; }
+    }
+    renamepane {
+        bind "Enter" { SwitchToMode "Normal"; }
+        bind "Esc" "Ctrl c" { UndoRenamePane; SwitchToMode "Normal"; }
+    }
+    renamesession {
+        bind "Enter" { SwitchToMode "Normal"; }
+        bind "Esc" "Ctrl c" { UndoRenameSession; SwitchToMode "Normal"; }
+    }
+}

@@ -8,8 +8,8 @@ size = 16.0
 
 # Nerd Font Mono == Fully monospaced, smaller icons
 # Nerd Font == Partially monospaced, bigger icons (2wide icons, terminal has to support them)
-#normal = { family = "Hack Nerd Font" }
-normal = { family = "JetBrainsMonoNL Nerd Font Mono" }
+normal = { family = "Hack Nerd Font" }
+#normal = { family = "JetBrainsMonoNL Nerd Font Mono" }
 #normal = { family = "IosevkaTerm Nerd Font", style = "Regular" }
 
 [window]

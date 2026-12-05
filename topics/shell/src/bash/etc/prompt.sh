@@ -83,6 +83,8 @@ __ps1_git_info_f() {
 
 __prompt_command() {
     local rc=$?
+    # OSC 133 D: previous command finished, with its exit code
+    printf '\e]133;D;%s\a' "$rc"
     # \001/\002 are what \[ \] expand to
     local s=$'\001' e=$'\002'
 
@@ -134,7 +136,8 @@ __prompt_command() {
     __ps1_aws="${AWS_PROFILE:+${s}${my_pur2}${e}[A:${AWS_PROFILE}]${s}${my_rst}${e} }"
 }
 
-PS1='\n${__ps1_ret}${__ps1_jobs}'
+# OSC 133 shell integration: A = prompt start, B = input start, C (PS0) = command output start
+PS1='\n\[\e]133;A\a\]${__ps1_ret}${__ps1_jobs}'
 if [[ -n "$CONTAINER_ID" ]]; then
     PS1+='\[${my_pur2}\][${CONTAINER_ID}]\[${my_rst}\] '
 fi
@@ -146,7 +149,8 @@ fi
 PS1+='${__ps1_path} ${__ps1_git_final}'
 PS1+='${__ps1_nix_shell}${__ps1_venv}'
 PS1+='${__ps1_kube}${__ps1_aws}'
-PS1+='\n\[${my_blu2}\]\$\[${my_rst}\] '
+PS1+='\n\[${my_blu2}\]\$\[${my_rst}\] \[\e]133;B\a\]'
+PS0='\e]133;C\a'
 
 # Prepend so $? is still the user's and keep hooks added by others (vte, direnv, ...)
 # if [[ "$PROMPT_COMMAND" != *__prompt_command* ]]; then

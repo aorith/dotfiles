@@ -4,4 +4,7 @@
 
 # Sourced by login shells.
 
+# Before bashrc, which returns early in non-interactive shells. Not skipped when
+# DOTFILES_ENV_LOADED is set: macOS /etc/profile (path_helper) has just reordered PATH
+. ~/githome/dotfiles/topics/shell/etc/common/env.sh
 . ~/.bashrc

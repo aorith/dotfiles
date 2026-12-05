@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Panes launched from the desktop app get a minimal PATH
+. "$HOME/githome/dotfiles/topics/shell/etc/common/env.sh"
+
+bin="$(dirname "$0")"
+IFS=$'\t' read -r src_pane _ < <("$bin/zellij_source_pane")
+[[ -n "$src_pane" ]] || exit 1
+
+copy() {
+    printf '%s' "$1" | pbcopy
+}
+
+# calling this does an initial update if required
+tes-ip-or-node "dummy-value" >/dev/null
+
+out="$(
+    zellij action dump-screen -p "$src_pane" | rg -oF -f <(tr -s '[:space:]' '\n' <"$HOME/.local/state/.tcdn-server-map" | grep .) | awk '!seen[$0]++' | while read -r line; do
+        tes-ip-or-node "$line"
+    done | awk '!seen[$0]++' | column -t -l 2
+)"
+
+if [[ -n "$out" ]]; then
+    choice="$(printf '%s\nCOPY-ALL\nCOPY-NAMES\nCOPY-IPS' "$out" | fzf --reverse)"
+
+    [[ -n "$choice" ]] || exit
+
+    case "$choice" in
+    "COPY-ALL")
+        copy "$out"
+        ;;
+    "COPY-NAMES")
+        copy "$(awk '{print $1}' <<<"$out")"
+        ;;
+    "COPY-IPS")
+        copy "$(awk '{for (i=2; i<=NF; i++) print $i}' <<<"$out")"
+        ;;
+    *)
+        choice2="$(tr -s ' ' '\n' <<<"$choice" | sort | fzf --reverse)"
+        [[ -n "$choice2" ]] || exit
+        copy "$choice2"
+        ;;
+    esac
+else
+    zellij prompt notify "No server/IP found." --no-pane-name --timeout 2s
+fi

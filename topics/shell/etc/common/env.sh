@@ -81,20 +81,12 @@ linux*)
     done
     shopt -u nullglob
     set +a
-
-    # Bash completion
-    if ! shopt -oq posix; then
-        if [[ -f /etc/bash_completion ]]; then
-            . /etc/bash_completion
-        fi
-    fi
     ;;
 darwin*)
     export LANG="en_US.UTF-8"
     export LANGUAGE="en_US.UTF-8"
     export LC_COLLATE="C"
     export LC_NUMERIC="C"
-    export LC_CTYPE="UTF-8"
     export LC_MONETARY="es_ES.UTF-8"
     export LC_TIME="es_ES.UTF-8"
 
@@ -106,7 +98,6 @@ darwin*)
             PATH=/usr/bin:/bin /opt/homebrew/bin/brew shellenv bash >"$XDG_CACHE_HOME/brew-shellenv.sh"
         fi
         . "$XDG_CACHE_HOME/brew-shellenv.sh"
-        . /opt/homebrew/etc/profile.d/bash_completion.sh
     fi
 
     for p in \
@@ -139,3 +130,6 @@ export MANROFFOPT="-P -c"
 if [[ -f ~/.local.shell ]]; then
     . ~/.local.shell
 fi
+
+# Inherited by child processes; bash_profile, bashrc and scripts skip env.sh when set
+export DOTFILES_ENV_LOADED=1

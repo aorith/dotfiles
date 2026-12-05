@@ -3,7 +3,7 @@
 
 [[ $- == *i* ]] || return
 
-. ~/githome/dotfiles/topics/shell/etc/common/env.sh
+[[ -n "$DOTFILES_ENV_LOADED" ]] || . ~/githome/dotfiles/topics/shell/etc/common/env.sh
 . ~/githome/dotfiles/topics/shell/etc/common/aliases.sh
 
 . ~/githome/dotfiles/topics/shell/src/bash/functions.sh

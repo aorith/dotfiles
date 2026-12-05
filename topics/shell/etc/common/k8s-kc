@@ -25,7 +25,7 @@ export KC_CURRENT_STATE="${HOME}/.local/state/.current-kubeconfig.sh"
 alias 'kcn'='kc n'
 
 kc() {
-    Help() {
+    _kc_help() {
         cat <<'EOF'
 kc - manage k8s kubeconfig files instead of contexts.
 
@@ -40,19 +40,19 @@ kc - manage k8s kubeconfig files instead of contexts.
 EOF
     }
 
-    Source() {
+    _kc_source() {
         # Source the state file now
         # shellcheck disable=SC1090
         . "$KC_CURRENT_STATE"
 
         [ "$1" = "show-info" ] || return 0
-        if ! ns="$(kubectl config view --minify --output 'jsonpath={..namespace}' 2>/dev/null)"; then
+        if ! _kc_ns="$(kubectl config view --minify --output 'jsonpath={..namespace}' 2>/dev/null)"; then
             echo "ERROR: error executing 'kubectl config'."
             return 1
         fi
         echo ""
         echo " Context:    $(kubectl config current-context || true)"
-        echo " Namespace:  ${ns:-default}"
+        echo " Namespace:  ${_kc_ns:-default}"
         echo ""
     }
 
@@ -65,7 +65,7 @@ EOF
 
     if [ -z "$1" ]; then
         # Pick a kubeconfig file
-        cfg="$(
+        _kc_cfg="$(
             find -L "$KC_KUBECONFIGS_DIR" -type f |
                 fzf --delimiter='/' --with-nth -1 --prompt='Kubeconfig> ' \
                     --reverse --border --margin 10% \
@@ -73,41 +73,41 @@ EOF
                     --preview 'yq --colors '\''{"server": .clusters[0].cluster.server}, .contexts[0]'\'' {}'
         )"
 
-        if [ -z "$cfg" ]; then
+        if [ -z "$_kc_cfg" ]; then
             # If nothing was selected, reset $KUBECONFIG
             # shellcheck disable=SC2016
             echo 'variable "$KUBECONFIG" has been unset'
             printf 'unset KUBECONFIG KC_CURRENT_CONTEXT\n' >"$KC_CURRENT_STATE"
-            Source
-        elif [ -f "$cfg" ]; then
-            printf "unset KC_CURRENT_CONTEXT\nexport KUBECONFIG='%s'\n" "$cfg" >"$KC_CURRENT_STATE"
+            _kc_source
+        elif [ -f "$_kc_cfg" ]; then
+            printf "unset KC_CURRENT_CONTEXT\nexport KUBECONFIG='%s'\n" "$_kc_cfg" >"$KC_CURRENT_STATE"
             # Check if this KUBECONFIG has multiple contexts
-            export KUBECONFIG="$cfg"
+            export KUBECONFIG="$_kc_cfg"
             # shellcheck disable=SC2046
             set -- $(kubectl config get-contexts -o name || true)
             if [ "$#" -gt 1 ]; then
-                ctx="$(printf '%s\n' "$@" | fzf --prompt='Context> ' --reverse --border --margin 10%)"
-                if [ -n "$ctx" ]; then
-                    kubectl config use-context "$ctx"
+                _kc_ctx="$(printf '%s\n' "$@" | fzf --prompt='Context> ' --reverse --border --margin 10%)"
+                if [ -n "$_kc_ctx" ]; then
+                    kubectl config use-context "$_kc_ctx"
                 fi
 
                 # Personalize the context name
-                current_ctx="$(kubectl config current-context)"
-                case "$current_ctx" in
+                _kc_current_ctx="$(kubectl config current-context)"
+                case "$_kc_current_ctx" in
                 arn:aws:*/*)
                     # arn:aws:eks:eu-west-1:123456789012:cluster/eks-cluster-1 --> eks-cluster-1
-                    KC_CURRENT_CONTEXT="${current_ctx##*/}"
+                    KC_CURRENT_CONTEXT="${_kc_current_ctx##*/}"
                     ;;
                 *)
-                    KC_CURRENT_CONTEXT="$current_ctx"
+                    KC_CURRENT_CONTEXT="$_kc_current_ctx"
                     ;;
                 esac
                 echo "export KC_CURRENT_CONTEXT='$KC_CURRENT_CONTEXT'" >>"$KC_CURRENT_STATE"
             fi
 
-            Source "show-info"
+            _kc_source "show-info"
         else
-            echo "ERROR: not a file: '$cfg'"
+            echo "ERROR: not a file: '$_kc_cfg'"
             return 1
         fi
     elif [ "$1" = "n" ] || [ "$1" = "ns" ]; then
@@ -117,25 +117,25 @@ EOF
             return 1
         fi
 
-        ns="$(
+        _kc_ns="$(
             kubectl get ns --no-headers 2>/dev/null | awk '{print $1}' |
                 fzf --prompt='Namespace> ' \
                     --reverse --border --margin 10%
         )"
 
-        if [ -z "$ns" ]; then
+        if [ -z "$_kc_ns" ]; then
             # If nothing was selected, reset the namespace
             kubectl config set-context --current --namespace=default
         else
-            kubectl config set-context --current --namespace="$ns"
+            kubectl config set-context --current --namespace="$_kc_ns"
         fi
-        Source "show-info"
+        _kc_source "show-info"
     elif [ "$1" = "h" ] || [ "$1" = "help" ]; then
-        Help
+        _kc_help
     else
         echo "ERROR: unknown argument '$*'."
         echo ""
-        Help
+        _kc_help
         return 1
     fi
 }
