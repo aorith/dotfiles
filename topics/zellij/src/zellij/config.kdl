@@ -1,8 +1,6 @@
-// "Tmux" is Zellij's built-in prefix mode; the name cannot be changed.
-// Config changes are applied live; no reload binding needed.
-
 scroll_buffer_size 200000
 mouse_mode true
+copy_command "pbcopy"
 copy_on_select true
 word_separators ",│`|:\"'()[]{}<>"
 default_layout "compact"
@@ -10,6 +8,7 @@ scrollback_editor "nvim --clean -u ~/.config/nvim/minimal.lua"
 session_serialization false
 session_name "main"
 attach_to_session true
+show_startup_tips false
 // // "titles" hides the search term on single-pane tabs: https://github.com/zellij-org/zellij/issues/5763
 // pane_frame_style "full"
 
@@ -25,9 +24,16 @@ terminal {
     titlebar_theme "dark"
     window_decorations false
     startup_mode "maximized"
+    padding_balance true
 }
 
-show_startup_tips false
+ui {
+    pane_frames {
+        border_style "heavy"
+        floating_border_style "heavy_dashed"
+    }
+}
+
 
 keybinds clear-defaults=true {
     // Super keys
