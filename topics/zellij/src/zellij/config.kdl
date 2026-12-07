@@ -1,23 +1,36 @@
-scroll_buffer_size 200000
-copy_command "pbcopy"
-word_separators ",│`|:\"'()[]{}<>"
+// Zellij config.
+
 default_layout "compact"
-scrollback_editor "nvim --clean -u ~/.config/nvim/minimal.lua"
-session_serialization false
-session_name "main"
-attach_to_session true
-show_startup_tips false
 pane_frame_style "full"
+
+ui {
+    pane_frames {
+        rounded_corners true
+        hide_session_name true
+        floating_border_style "heavy"
+    }
+}
 
 theme_dark "catppuccin-macchiato"
 theme_light "solarized-light"
+
+show_startup_tips false
+session_serialization false
+session_name "main"
+attach_to_session true
+
+scroll_buffer_size 200000
+// on linux I have a pbcopy shim at ~/.local/bin
+copy_command "pbcopy"
+word_separators ",│`|:\"'()[]{}<>"
+scrollback_editor "nvim --clean -u ~/.config/nvim/minimal.lua"
 
 terminal {
     font "Hack Nerd Font"
     // font "IosevkaTerm Nerd Font"
     font_size 16
     line_height 1.1
-    padding 5
+    padding 2
     titlebar_theme "dark"
     window_decorations false
     hide_pointer_while_typing true
@@ -25,6 +38,9 @@ terminal {
     padding_balance true
 }
 
+attention {
+    track_commands true
+}
 
 keybinds clear-defaults=true {
     // Super keys

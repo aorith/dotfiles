@@ -4,11 +4,12 @@ create_link "${PWD}/src/zellij" "$HOME/.config/zellij"
 
 case $OSTYPE in
 darwin*)
-    # Move app menu items off Cmd+H/W/M (to Cmd+Opt+Ctrl+Shift+key) so the keys reach Zellij; applies on app restart
+    # Move app menu items off Cmd+H/W/M/N (to Cmd+Opt+Ctrl+Shift+key) so the keys reach Zellij; applies on app restart
     defaults write dev.zellij.Zellij NSUserKeyEquivalents -dict \
         "Hide Zellij" '@~^$h' \
         "Close Window" '@~^$w' \
-        "Minimize" '@~^$m'
+        "Minimize" '@~^$m' \
+        "New Window" '@~^$n'
     ;;
 linux*)
     command -v gsettings >/dev/null || exit 0
