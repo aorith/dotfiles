@@ -20,6 +20,7 @@ terminal {
     padding 5
     titlebar_theme "dark"
     window_decorations false
+    hide_pointer_while_typing true
     startup_mode "maximized"
     padding_balance true
 }
@@ -48,8 +49,12 @@ keybinds clear-defaults=true {
 
         // Panes
         bind "Super w" { CloseFocus; }
+        bind "Super Enter" { NewPane; }
+        bind "Super Shift Enter" { NextSwapLayout; }
         bind "Super d" { NewPane "Right"; }
         bind "Super Shift d" { NewPane "Down"; }
+        bind "Super f" { ToggleFloatingPanes; }
+        bind "Super Shift f" { TogglePaneEmbedOrFloating; }
         bind "Super h" { MoveFocus "Left"; }
         bind "Super j" { MoveFocus "Down"; }
         bind "Super k" { MoveFocus "Up"; }
@@ -62,17 +67,10 @@ keybinds clear-defaults=true {
         bind "Super Down" { Resize "Increase Down"; }
         bind "Super Up" { Resize "Increase Up"; }
         bind "Super Right" { Resize "Increase Right"; }
-        bind "Super Shift Enter" { NextSwapLayout; }
         bind "Super z" { ToggleFocusFullscreen; }
         bind "Super s" { ToggleActiveSyncTab; }
-        bind "Super Shift f" { ToggleFloatingPanes; }
 
         // Scrollback
-        bind "Super g" {
-            SwitchToMode "Tmux"
-            Run "bash" "-c" "~/.config/zellij/bin/zellij_notify_keys '[l] clear [a/v/o] copy all/screen/last output\n[t] toggle theme [d] detach'" { background true; }
-        }
-        bind "Super f" { SwitchToMode "EnterSearch"; SearchInput 0; }
         bind "Super e" { EditScrollback; }
         bind "Super u" {
             Run "bash" "-c" "~/.config/zellij/bin/zellij_fzf_search_files" {
@@ -119,9 +117,14 @@ keybinds clear-defaults=true {
         }
         bind "Super ," { ToggleSession; }
         bind "Super o" { GoToNextAttention; }
+
+        bind "Super g" {
+            SwitchToMode "Tmux"
+            Run "bash" "-c" "~/.config/zellij/bin/zellij_notify_keys" { background true; }
+        }
     }
 
-    // Super g: one-key scrollback/copy actions and others without a Super key ("tmux" is the only free mode name)
+    // Super g: one-key actions without a Super key
     tmux {
         // DismissInfoPopups closes the key hints shown by Super g
         bind "Esc" "Ctrl c" "Super g" { DismissInfoPopups; SwitchToMode "Normal"; }
