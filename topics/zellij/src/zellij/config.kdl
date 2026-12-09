@@ -6,7 +6,6 @@ pane_frame_style "full"
 ui {
     pane_frames {
         rounded_corners true
-        hide_session_name true
         floating_border_style "heavy"
     }
 }
@@ -36,6 +35,9 @@ terminal {
     hide_pointer_while_typing true
     startup_mode "maximized"
     padding_balance true
+    // Shift-drag marks text without copying, allow copying while shift is still held.
+    // https://github.com/zellij-org/zellij/issues/6112
+    copy_keys "Super c" "Super Shift c" "Ctrl Shift c"
 }
 
 attention {
