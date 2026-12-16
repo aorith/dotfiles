@@ -26,7 +26,7 @@ while read -r line; do
     strip_locus "$line"
     p="${REPLY_PATH/#\~/$HOME}"
     # -I: to exclude binary files
-    if [[ -f "$p" ]] && grep -Iq . "$p"; then
+    if [[ -f "$p" ]] && { [[ ! -s "$p" ]] || grep -Iq '' "$p"; }; then
         entry="$REPLY_PATH"
         [[ -n "$REPLY_LINE" ]] && entry+=":$REPLY_LINE"
         [[ -n "$REPLY_COL" ]] && entry+=":$REPLY_COL"
