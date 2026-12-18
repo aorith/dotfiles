@@ -13,18 +13,6 @@ keybind = ctrl+shift+f12=toggle_fullscreen
 keybind = super+q=quit
 keybind = super+shift+n=new_window
 
-keybind = super+t=new_tab
-keybind = super+w=close_tab
-keybind = super+1=goto_tab:1
-keybind = super+2=goto_tab:2
-keybind = super+3=goto_tab:3
-keybind = super+4=goto_tab:4
-keybind = super+5=goto_tab:5
-keybind = super+6=goto_tab:6
-keybind = super+7=goto_tab:7
-keybind = super+8=goto_tab:8
-keybind = super+9=goto_tab:9
-
 keybind = alt+left=esc:b
 keybind = alt+right=esc:f
 
@@ -45,58 +33,49 @@ keybind = all:super+-=decrease_font_size:1
 # xxd -psg
 # press the keys then press enter
 
-# # send prefix on super+a
-# keybind = super+a=text:\x02
-#
-# keybind = alt+space=text:\x20
-# keybind = super+space=text:\x20
-#
-# keybind = super+w=text:\x02x
-# keybind = super+t=text:\x02c
-# keybind = super+shift+t=text:\x02C
-#
-# keybind = super+h=text:\x02h
-# keybind = super+j=text:\x02j
-# keybind = super+k=text:\x02k
-# keybind = super+l=text:\x02l
-#
-# keybind = super+shift+h=text:\x02H
-# keybind = super+shift+j=text:\x02J
-# keybind = super+shift+k=text:\x02K
-# keybind = super+shift+l=text:\x02L
-#
-# keybind = super+left=text:\x02\x08
-# keybind = super+down=text:\x02\x0a
-# keybind = super+up=text:\x02\x0b
-# keybind = super+right=text:\x02\x0c
-#
-# keybind = super+shift+enter=text:\x02\x20
-# keybind = super+d=text:\x02|
-# keybind = super+shift+d=text:\x02-
-# keybind = super+s=text:\x02s
-#
-# keybind = super+1=text:\x021
-# keybind = super+2=text:\x022
-# keybind = super+3=text:\x023
-# keybind = super+4=text:\x024
-# keybind = super+5=text:\x025
-# keybind = super+6=text:\x026
-# keybind = super+7=text:\x027
-# keybind = super+8=text:\x028
-# keybind = super+9=text:\x029
-#
-# # M-o
-# keybind = super+g=text:\x1bo
-# # M-p
-# keybind = super+p=text:\x1bp
-# # M-)
-# keybind = super+f=text:\x1b)
-# # M-(
-# keybind = super+comma=text:\x1b(
-#
-# keybind = super+r=text:\x02W
-# keybind = super+shift+r=text:\x02S
-# keybind = super+z=text:\x02z
-#
-# # Theme
-# keybind = ctrl+shift+t=text:\x02t
+# tmux: send prefix (M-a = \x1ba) followed by the key
+keybind = super+t=text:\x1ban
+keybind = super+shift+t=text:\x1bam
+keybind = super+w=text:\x1ba\x1bw
+
+keybind = super+1=text:\x1ba1
+keybind = super+2=text:\x1ba2
+keybind = super+3=text:\x1ba3
+keybind = super+4=text:\x1ba4
+keybind = super+5=text:\x1ba5
+keybind = super+6=text:\x1ba6
+keybind = super+7=text:\x1ba7
+keybind = super+8=text:\x1ba8
+keybind = super+9=text:\x1ba9
+
+keybind = super+r=text:\x1bar
+keybind = super+shift+r=text:\x1ba\x1br
+
+keybind = super+h=text:\x1bah
+keybind = super+j=text:\x1baj
+keybind = super+k=text:\x1bak
+keybind = super+l=text:\x1bal
+keybind = super+shift+h=text:\x1baH
+keybind = super+shift+j=text:\x1baJ
+keybind = super+shift+k=text:\x1baK
+keybind = super+shift+l=text:\x1baL
+
+keybind = super+d=text:\x1ba\x7c
+keybind = super+shift+d=text:\x1ba-
+keybind = super+shift+enter=text:\x1ba\x0d
+keybind = super+s=text:\x1bas
+keybind = super+z=text:\x1ba\x1bz
+keybind = super+backspace=text:\x1ba\x1bl
+
+keybind = super+g=text:\x1bag
+keybind = super+f=text:\x1baf
+keybind = super+shift+f=text:\x1ba\x1bf
+keybind = super+e=text:\x1bae
+keybind = super+u=text:\x1bau
+keybind = super+i=text:\x1bai
+keybind = super+p=text:\x1bap
+
+keybind = super+comma=text:\x1ba\x1b\x2c
+keybind = super+m=text:\x1ba\x2c
+
+keybind = ctrl+shift+t=text:\x1bat
