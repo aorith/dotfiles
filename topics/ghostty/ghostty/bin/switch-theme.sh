@@ -11,7 +11,8 @@ else
     printf '# dark\ntheme = %s\n' "$dark_theme" >"$output"
 fi
 
-if command -v osascript >/dev/null 2>&1; then
+case "$(uname -s)" in
+Darwin)
     cat <<EOF | osascript >/dev/null 2>&1
 tell application "System Events"
     tell process "Ghostty"
@@ -19,4 +20,9 @@ tell application "System Events"
     end tell
 end tell
 EOF
-fi
+    ;;
+*)
+    # GTK builds reload config on SIGUSR2
+    pkill -USR2 -x ghostty || true
+    ;;
+esac

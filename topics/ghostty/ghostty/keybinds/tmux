@@ -1,7 +1,5 @@
 # vim: ft=ghostty
 
-scrollback-limit = 512
-
 # Keybinds - NOTE: inline comments not allowed!
 keybind = clear
 

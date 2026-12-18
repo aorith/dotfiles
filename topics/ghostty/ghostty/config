@@ -8,6 +8,7 @@ config-file = keybinds/tmux
 auto-update = off
 term = xterm-256color
 copy-on-select = clipboard
+mouse-hide-while-typing = true
 shell-integration = none
 shell-integration-features = false
 
