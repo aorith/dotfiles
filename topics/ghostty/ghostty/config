@@ -6,6 +6,7 @@ config-file = ?theme
 config-file = keybinds/tmux
 
 auto-update = off
+term = xterm-256color
 copy-on-select = clipboard
 shell-integration = none
 shell-integration-features = false

@@ -3,7 +3,7 @@
 
 -- Main keybindings
 local apps = {
-  F1 = 'Zellij',
+  F1 = 'Ghostty',
   F2 = 'Google Chrome',
   F3 = 'Mattermost',
   F4 = 'KeePassXC',
