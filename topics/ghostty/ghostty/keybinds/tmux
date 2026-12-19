@@ -65,7 +65,6 @@ keybind = super+shift+d=text:\x1ba-
 keybind = super+shift+enter=text:\x1ba\x0d
 keybind = super+s=text:\x1bas
 keybind = super+z=text:\x1ba\x1bz
-keybind = super+backspace=text:\x1ba\x1bl
 
 keybind = super+g=text:\x1bag
 keybind = super+f=text:\x1baf
